@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock, Paper, Scissors</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <main>
+        <h1>Rock, Paper, Scissors</h1>
+
+        <div id="controls">
+            <button onclick="playGame('rock')">🪨 Rock</button>
+            <button onclick="playGame('paper')">📄 Paper</button>
+            <button onclick="playGame('scissors')">✂️ Scissors</button>
+        </div>
+
+        <div id="scoreboard">
+            <p>Player: <span id="player-score">0</span> | Computer: <span id="computer-score">0</span></p>
+            <h2 id="result-text">Choose your move to start!</h2>
+            <p>Player: <span id="player-score">0</span> | Computer: <span id="computer-score">0</span></p>
+            <p id="streak-display">🔥 Streak: <span id="current-streak">0</span> | 🏆 Best: <span
+                    id="best-streak">0</span></p>
+            <h2 id="result-text">Choose your move to start!</h2>
+        </div>
+    </main>
+
+    <script src="js/rock-paper-scissors.js"></script>
+</body>
+
+</html>
