@@ -4,29 +4,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rock, Paper, Scissors</title>
+    <title>Rock, Paper, Scissors — Arcade Edition</title>
     <link rel="stylesheet" href="css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://js.stripe.com/v3/"></script>
 </head>
 
 <body>
-    <main>
-        <h1>Rock, Paper, Scissors</h1>
+    <div class="background-glow"></div>
 
-        <div id="controls">
-            <button onclick="playGame('rock')">🪨 Rock</button>
-            <button onclick="playGame('paper')">📄 Paper</button>
-            <button onclick="playGame('scissors')">✂️ Scissors</button>
-        </div>
+    <main id="game-container">
+        <header>
+            <div class="top-bar">
+                <div class="streak-pill">
+                    <span>🔥 <strong id="current-streak">0</strong></span>
+                    <span class="divider">|</span>
+                    <span class="best-label">🏆 <strong id="best-streak">0</strong></span>
+                </div>
 
-        <div id="scoreboard">
-            <p>Player: <span id="player-score">0</span> | Computer: <span id="computer-score">0</span></p>
-            <h2 id="result-text">Choose your move to start!</h2>
-            <p>Player: <span id="player-score">0</span> | Computer: <span id="computer-score">0</span></p>
-            <p id="streak-display">🔥 Streak: <span id="current-streak">0</span> | 🏆 Best: <span
-                    id="best-streak">0</span></p>
-            <h2 id="result-text">Choose your move to start!</h2>
-        </div>
+                <div class="wallet-pill">
+                    <span>🪙 <strong id="coins">0</strong></span>
+                    <button id="open-shop-btn" onclick="toggleShop(true)" title="Buy Coins">+</button>
+                </div>
+            </div>
+
+            <h1>ROCK PAPER SCISSORS</h1>
+        </header>
+
+        <!-- Visual Battle Arena -->
+        <section id="arena">
+            <div class="fighter">
+                <span class="fighter-label">YOU</span>
+                <div id="player-choice-icon" class="choice-bubble">❔</div>
+                <span class="score-badge" id="player-score">0</span>
+            </div>
+
+            <div class="vs-badge">VS</div>
+
+            <div class="fighter">
+                <span class="fighter-label">CPU</span>
+                <div id="computer-choice-icon" class="choice-bubble">❔</div>
+                <span class="score-badge" id="computer-score">0</span>
+            </div>
+        </section>
+
+        <!-- Status & Streak Recovery -->
+        <section id="status-box">
+            <p id="result-text">Make your move to begin!</p>
+            <button id="restore-btn" onclick="restoreStreak()" style="display: none;">
+                💖 Save Streak (<span id="restore-cost">0</span> 🪙)
+            </button>
+        </section>
+
+        <!-- Controls -->
+        <section id="controls">
+            <button class="move-btn" onclick="playGame('rock')">
+                <span class="emoji">🪨</span>
+                <span class="label">Rock</span>
+            </button>
+            <button class="move-btn" onclick="playGame('paper')">
+                <span class="emoji">📄</span>
+                <span class="label">Paper</span>
+            </button>
+            <button class="move-btn" onclick="playGame('scissors')">
+                <span class="emoji">✂️</span>
+                <span class="label">Scissors</span>
+            </button>
+        </section>
     </main>
+
+    <!-- Real-Money Coin Shop Modal -->
+    <div id="shop-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="close-x" onclick="toggleShop(false)">✕</button>
+            <div class="shop-header">
+                <span class="shop-icon">🪙</span>
+                <h2>Coin Vault</h2>
+                <p>Keep your winning streak alive when luck runs out.</p>
+            </div>
+
+            <div class="shop-items">
+                <div class="shop-card">
+                    <div class="coin-amount">50 🪙</div>
+                    <p class="pack-desc">Starter Stash</p>
+                    <button class="buy-btn" onclick="buyCoinsWithRealMoney('pack_50', 50)">$0.99</button>
+                </div>
+
+                <div class="shop-card popular">
+                    <span class="badge">POPULAR</span>
+                    <div class="coin-amount">300 🪙</div>
+                    <p class="pack-desc">High Roller Pack</p>
+                    <button class="buy-btn gold-btn" onclick="buyCoinsWithRealMoney('pack_300', 300)">$4.99</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="js/rock-paper-scissors.js"></script>
 </body>
